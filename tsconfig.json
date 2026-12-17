@@ -1,0 +1,3 @@
+{
+  "extends": "@stack-generator-2/config/tsconfig.base.json"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "stack-generator-2",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "dev:web": "turbo run dev -F web --",
+    "dev:server": "turbo run dev -F server --",
+    "db:push": "turbo run db:push -F @stack-generator-2/db --",
+    "db:studio": "turbo run db:studio -F @stack-generator-2/db --",
+    "db:generate": "turbo run db:generate -F @stack-generator-2/db --",
+    "db:migrate": "turbo run db:migrate -F @stack-generator-2/db --",
+    "env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./packages/db/",
+    "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./packages/db/",
+    "auth:generate": "cd apps/server && npm run auth:generate"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@stack-generator-2/config": "*",
+    "@types/bun": "^1.4.4",
+    "turbo": "^2.11.14",
+    "typescript": "^6.0.3",
+    "varlock": "1.25.0"
+  },
+  "packageManager": "npm@11.16.0",
+  "allowScripts": {
+    "esbuild": true,
+    "@prisma/engines": true,
+    "prisma": true
+  }
+}

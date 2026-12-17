@@ -1,0 +1,34 @@
+{
+  "name": "server",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc --noEmit",
+    "compile": "bun build --compile --no-compile-autoload-dotenv --minify --sourcemap --bytecode ./src/index.ts --outfile server",
+    "dev": "bun run --hot src/index.ts",
+    "start": "bun run dist/index.mjs",
+    "env:generate": "varlock codegen",
+    "auth:generate": "varlock run -- npx --yes auth@latest generate --config src/services.ts --output ../../packages/db/prisma/schema/auth.prisma --yes"
+  },
+  "dependencies": {
+    "@hono/trpc-server": "^0.4.2",
+    "@stack-generator-2/api": "*",
+    "@stack-generator-2/auth": "*",
+    "@stack-generator-2/db": "*",
+    "@trpc/server": "^11.36.8",
+    "better-auth": "1.7.30",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "varlock": "1.25.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@stack-generator-2/config": "*",
+    "@types/bun": "^1.4.4",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "tsdown": "^0.23.7",
+    "typescript": "^6.0.3"
+  }
+}
